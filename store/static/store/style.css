@@ -1,0 +1,91 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.container {
+  width: min(94%, 980px);
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.site-header {
+  background: #1a73e8;
+  color: #fff;
+}
+
+.site-header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-header nav {
+  margin-top: 0.5rem;
+}
+
+.site-header nav a {
+  margin-right: 1rem;
+}
+
+.site-footer {
+  background: #111;
+  color: #eee;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.card,
+.detail-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-form input,
+.search-form button {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-form button {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+  cursor: pointer;
+}
+
+.status.in-stock {
+  color: green;
+}
+
+.status.out-of-stock {
+  color: #b71c1c;
+}
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.pagination a {
+  color: #1a73e8;
+  text-decoration: none;
+}

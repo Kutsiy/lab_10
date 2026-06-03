@@ -1,0 +1,53 @@
+{% extends "store/base.html" %}
+
+{% block title %}Doctors{% endblock %}
+
+{% block content %}
+<h2>Doctor directory</h2>
+<p class="stats">Total doctors: {{ total_doctors }} · Total appointments: {{ total_appointments }}</p>
+<form method="get" class="search-form">
+  <label for="search">Search</label>
+  <input
+    id="search"
+    type="search"
+    name="search"
+    value="{{ search }}"
+    placeholder="First name, last name, specialty"
+  />
+  <button type="submit">Search</button>
+</form>
+
+{% for doctor in doctors %}
+<article class="card">
+  <h3>
+    <a href="{% url 'store:doctor_detail' pk=doctor.pk %}">
+      {{ doctor.first_name }} {{ doctor.last_name }}
+    </a>
+  </h3>
+  <p><strong>Specialty:</strong> {{ doctor.specialty|default:'General' }}</p>
+  <p><strong>Appointments:</strong> {{ doctor.appointment_count }}</p>
+  <p>
+    <strong>Status:</strong>
+    {% if doctor.is_active %}
+      <span class="status in-stock">Active</span>
+    {% else %}
+      <span class="status out-of-stock">Inactive</span>
+    {% endif %}
+  </p>
+</article>
+{% empty %}
+<p>No doctors found.</p>
+{% endfor %}
+
+{% if is_paginated %}
+<nav class="pagination">
+  {% if page_obj.has_previous %}
+  <a href="?search={{ search }}&page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a href="?search={{ search }}&page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

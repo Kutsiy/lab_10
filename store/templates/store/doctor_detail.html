@@ -1,0 +1,23 @@
+{% extends "store/base.html" %}
+
+{% block title %}Doctor: {{ doctor.first_name }} {{ doctor.last_name }}{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+  <h2>{{ doctor.first_name }} {{ doctor.last_name }}</h2>
+  <p>
+    <strong>Specialty:</strong> {{ doctor.specialty|default:'General Practice' }}
+  </p>
+  <p>
+    <strong>Status:</strong>
+    {% if doctor.is_active %}
+      Active
+    {% else %}
+      Inactive
+    {% endif %}
+  </p>
+  <p><strong>Created at:</strong> {{ doctor.created_at }}</p>
+  <p><strong>Appointments:</strong> {{ doctor.appointments.count }}</p>
+  <p><a href="{% url 'store:doctor_list' %}">Back to doctors</a></p>
+</article>
+{% endblock %}
